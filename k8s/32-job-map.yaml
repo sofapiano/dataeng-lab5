@@ -18,5 +18,5 @@ spec:
             - configMapRef: {name: pipeline-config}
             - secretRef: {name: rustfs-creds}
           resources:
-            requests: {cpu: 300m, memory: 192Mi}
+            requests: {cpu: 300m, memory: 160Mi}
             limits: {cpu: "1", memory: 256Mi}

@@ -1,23 +1,10 @@
-apiVersion: v1
-kind: Secret
-metadata: {name: rustfs-creds, namespace: storage}
-stringData:
-  RUSTFS_ACCESS_KEY: rustfsadmin
-  RUSTFS_SECRET_KEY: rustfsadmin
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata: {name: rustfs-data, namespace: storage}
-spec:
-  accessModes: [ReadWriteOnce]
-  storageClassName: standard
-  resources: {requests: {storage: 5Gi}}
----
 apiVersion: apps/v1
 kind: Deployment
 metadata: {name: rustfs, namespace: storage}
 spec:
   replicas: 1
+  strategy:
+    type: Recreate          # RWO-том: сначала гасим старый под, потом поднимаем новый
   selector: {matchLabels: {app: rustfs}}
   template:
     metadata: {labels: {app: rustfs}}
@@ -41,7 +28,6 @@ spec:
             - {name: RUSTFS_CONSOLE_ENABLE, value: "true"}
             - {name: RUSTFS_CONSOLE_ADDRESS, value: ":9001"}
             - {name: RUSTFS_OBS_LOGGER_LEVEL, value: "error"}
-          limits.memory: 512Mi
           livenessProbe:
             httpGet: {path: /health, port: 9000}
             initialDelaySeconds: 30
@@ -53,17 +39,7 @@ spec:
           resources:
             requests: {cpu: 100m, memory: 256Mi}
             limits: {cpu: "1", memory: 512Mi}
-          strategy: {type: Recreate}
           volumeMounts: [{name: data, mountPath: /data}]
       volumes:
         - name: data
           persistentVolumeClaim: {claimName: rustfs-data}
----
-apiVersion: v1
-kind: Service
-metadata: {name: rustfs, namespace: storage}
-spec:
-  selector: {app: rustfs}
-  ports:
-    - {name: s3, port: 9000, targetPort: 9000}
-    - {name: console, port: 9001, targetPort: 9001}
