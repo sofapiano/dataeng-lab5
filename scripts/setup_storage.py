@@ -77,7 +77,7 @@ def main() -> int:
         ok, detail = check_endpoint(settings)
         t.log(f"  GET {settings.s3_endpoint}/health -> {detail}")
         if not ok:
-            t.log("  ОШИБКА: хранилище не отвечает. Поднимите его: cd infra && docker compose up -d")
+            t.log("  ОШИБКА: хранилище не отвечает. Проверь: kubectl -n storage get pods и запущен ли kubectl port-forward")
             return 1
         t.log("  [OK] S3 API доступен")
         t.log()

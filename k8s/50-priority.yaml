@@ -1,0 +1,52 @@
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata: {name: batch-low}
+value: 100
+globalDefault: false
+description: "Фоновые задачи, можно вытеснить"
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata: {name: batch-high}
+value: 10000
+globalDefault: false
+description: "Срочная задача, вытесняет фоновые"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: filler, namespace: lab5}
+spec:
+  replicas: 4
+  selector: {matchLabels: {app: filler}}
+  template:
+    metadata: {labels: {app: filler}}
+    spec:
+      priorityClassName: batch-low
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: pause
+          image: registry.k8s.io/pause:3.9
+          resources:
+            requests: {cpu: 500m, memory: 16Mi}
+            limits: {cpu: 500m, memory: 32Mi}
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: mr-high, namespace: lab5}
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      priorityClassName: batch-high
+      containers:
+        - name: mapper
+          image: dataeng-mr:v1
+          imagePullPolicy: IfNotPresent
+          args: ["src/mapreduce/k8s_map.py", "--index", "1"]
+          envFrom:
+            - configMapRef: {name: pipeline-config}
+            - secretRef: {name: rustfs-creds}
+          resources:
+            requests: {cpu: "1", memory: 192Mi}
+            limits: {cpu: "1", memory: 256Mi}

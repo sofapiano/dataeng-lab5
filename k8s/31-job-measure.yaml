@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {name: mr-measure, namespace: lab5}
+spec:
+  backoffLimit: 0            # не перезапускать: нам нужен один убитый под для скриншота
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: mapper
+          image: dataeng-mr:v1
+          imagePullPolicy: IfNotPresent
+          args: ["src/mapreduce/k8s_map.py", "--index", "0"]
+          envFrom:
+            - configMapRef: {name: pipeline-config}
+            - secretRef: {name: rustfs-creds}
+          resources:
+            requests: {cpu: 200m, memory: 256Mi}
+            limits: {cpu: "1", memory: 512Mi}

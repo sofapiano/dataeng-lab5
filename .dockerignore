@@ -1,7 +1,7 @@
 .git
 data
 logs
-screenshots
+screens
 k8s
 scripts
 **/__pycache__

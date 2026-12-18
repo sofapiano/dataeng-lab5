@@ -1,0 +1,34 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: smoke
+  namespace: lab5
+spec:
+  restartPolicy: Never
+  containers:
+    - name: smoke
+      image: dataeng-mr:v1
+      imagePullPolicy: IfNotPresent
+      args:
+        - "-c"
+        - |
+          import sys, pathlib
+          print("python:", sys.version.split()[0])
+          import boto3; print("boto3:", boto3.__version__)
+          sys.path.insert(0, "/app/src")
+          from common.config import load_settings
+          from common.mempeak import report_peak
+          from common.variant import VARIANT
+          from mapreduce.mapper import map_chunk, MAX_K
+          from mapreduce.reader import plan_chunks
+          import mapreduce.k8s_reduce
+          print("вариант:", VARIANT["number"], VARIANT["title"])
+          s = load_settings(); print("endpoint:", s.s3_endpoint, "bucket:", s.s3_bucket)
+          print("чанков при 64 МиБ:", len(plan_chunks(847619384, 64*1024*1024)))
+          for p in sorted(pathlib.Path("/app/reference").glob("*.csv")):
+              print("reference:", p.name, p.stat().st_size)
+          print("memory.max пода:", pathlib.Path("/sys/fs/cgroup/memory.max").read_text().strip())
+          print("SMOKE OK")
+      resources:
+        requests: {cpu: 100m, memory: 128Mi}
+        limits: {cpu: 500m, memory: 256Mi}

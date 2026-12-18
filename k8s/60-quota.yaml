@@ -1,0 +1,58 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata: {name: lab5-budget, namespace: lab5-quota}
+spec:
+  hard:
+    requests.cpu: "1"
+    limits.cpu: "2"
+    requests.memory: 1Gi
+    limits.memory: 2Gi
+    pods: "4"
+    count/jobs.batch: "2"
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: quota-toobig, namespace: lab5-quota}
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: c
+          image: dataeng-mr:v1
+          imagePullPolicy: IfNotPresent
+          args: ["-c", "print('не должно запуститься')"]
+          resources:
+            requests: {cpu: 500m, memory: 4Gi}
+            limits: {cpu: "1", memory: 4Gi}
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: quota-parallel, namespace: lab5-quota}
+spec:
+  completions: 4
+  parallelism: 4
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: c
+          image: dataeng-mr:v1
+          imagePullPolicy: IfNotPresent
+          args: ["-c", "import time; print('pod running', flush=True); time.sleep(180)"]
+          resources:
+            requests: {cpu: 400m, memory: 256Mi}
+            limits: {cpu: 500m, memory: 512Mi}
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: quota-noresources, namespace: lab5-quota}
+spec:
+  restartPolicy: Never
+  containers:
+    - name: c
+      image: dataeng-mr:v1
+      imagePullPolicy: IfNotPresent
+      args: ["-c", "print('без requests/limits')"]

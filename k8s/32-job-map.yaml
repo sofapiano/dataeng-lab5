@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {name: mr-map, namespace: lab5}
+spec:
+  completionMode: Indexed    # Kubernetes раздаёт номерки JOB_COMPLETION_INDEX
+  completions: 13            # 847 619 384 Б / 64 МиБ = 13 частей
+  parallelism: 3             # по 2 ГБ RAM на узел: больше 3 подов не влезет
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: mapper
+          image: dataeng-mr:v1
+          imagePullPolicy: IfNotPresent
+          args: ["src/mapreduce/k8s_map.py"]     # индекс берётся из окружения
+          envFrom:
+            - configMapRef: {name: pipeline-config}
+            - secretRef: {name: rustfs-creds}
+          resources:
+            requests: {cpu: 300m, memory: 192Mi}
+            limits: {cpu: "1", memory: 256Mi}
