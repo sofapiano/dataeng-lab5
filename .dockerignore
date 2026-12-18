@@ -1,0 +1,7 @@
+.git
+data
+logs
+screenshots
+k8s
+scripts
+**/__pycache__
