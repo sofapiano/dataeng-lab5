@@ -1,0 +1,12 @@
+﻿### kubectl top pods -A
+NAMESPACE     NAME                               CPU(cores)   MEMORY(bytes)   
+kube-system   coredns-559f6c778d-qqs7j           2m           13Mi            
+kube-system   etcd-minikube                      32m          72Mi            
+kube-system   kindnet-p9dq2                      1m           28Mi            
+kube-system   kube-apiserver-minikube            55m          237Mi           
+kube-system   kube-controller-manager-minikube   26m          49Mi            
+kube-system   kube-proxy-ql7cl                   1m           17Mi            
+kube-system   kube-scheduler-minikube            9m           23Mi            
+kube-system   metrics-server-768f9f6999-wgdx4    4m           18Mi            
+kube-system   storage-provisioner                3m           8Mi             
+storage       rustfs-66b756b865-2klwb            2m           23Mi            

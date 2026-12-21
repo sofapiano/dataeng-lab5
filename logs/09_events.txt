@@ -1,0 +1,235 @@
+﻿### kubectl get events -A --sort-by=.lastTimestamp
+NAMESPACE     LAST SEEN   TYPE      REASON                    OBJECT                                 MESSAGE
+default       35m         Normal    Starting                  node/minikube                          
+kube-system   36m         Normal    SandboxChanged            pod/kube-scheduler-minikube            Pod sandbox changed, it will be killed and re-created.
+default       36m         Normal    NodeHasSufficientMemory   node/minikube                          Node minikube status is now: NodeHasSufficientMemory
+default       36m         Normal    NodeHasNoDiskPressure     node/minikube                          Node minikube status is now: NodeHasNoDiskPressure
+default       36m         Normal    NodeHasSufficientPID      node/minikube                          Node minikube status is now: NodeHasSufficientPID
+default       36m         Normal    NodeAllocatableEnforced   node/minikube                          Updated Node Allocatable limit across pods
+kube-system   36m         Normal    SandboxChanged            pod/kube-apiserver-minikube            Pod sandbox changed, it will be killed and re-created.
+default       36m         Normal    Starting                  node/minikube                          Starting kubelet.
+kube-system   36m         Normal    SandboxChanged            pod/kube-controller-manager-minikube   Pod sandbox changed, it will be killed and re-created.
+kube-system   36m         Normal    SandboxChanged            pod/etcd-minikube                      Pod sandbox changed, it will be killed and re-created.
+kube-system   36m         Normal    Created                   pod/etcd-minikube                      Container created
+kube-system   36m         Normal    Pulled                    pod/kube-scheduler-minikube            Container image "registry.k8s.io/kube-scheduler:v1.37.0" already present on machine and can be accessed by the pod
+kube-system   36m         Normal    Started                   pod/kube-controller-manager-minikube   Container started
+kube-system   36m         Normal    Created                   pod/kube-scheduler-minikube            Container created
+kube-system   36m         Normal    Pulled                    pod/etcd-minikube                      Container image "registry.k8s.io/etcd:3.7.0-0" already present on machine and can be accessed by the pod
+kube-system   36m         Normal    Pulled                    pod/kube-apiserver-minikube            Container image "registry.k8s.io/kube-apiserver:v1.37.0" already present on machine and can be accessed by the pod
+kube-system   36m         Normal    Started                   pod/etcd-minikube                      Container started
+kube-system   36m         Normal    Created                   pod/kube-controller-manager-minikube   Container created
+kube-system   36m         Normal    Pulled                    pod/kube-controller-manager-minikube   Container image "registry.k8s.io/kube-controller-manager:v1.37.0" already present on machine and can be accessed by the pod
+kube-system   36m         Normal    Started                   pod/kube-scheduler-minikube            Container started
+kube-system   36m         Normal    Started                   pod/kube-apiserver-minikube            Container started
+kube-system   36m         Normal    Created                   pod/kube-apiserver-minikube            Container created
+default       35m         Warning   Rebooted                  node/minikube                          Node minikube has been rebooted, boot id: 66f903e7-83cb-42a9-a96d-c5dce91a268a
+kube-system   35m         Normal    SandboxChanged            pod/kindnet-p9dq2                      Pod sandbox changed, it will be killed and re-created.
+kube-system   35m         Normal    SandboxChanged            pod/metrics-server-768f9f6999-wgdx4    Pod sandbox changed, it will be killed and re-created.
+kube-system   35m         Normal    SandboxChanged            pod/coredns-559f6c778d-qqs7j           Pod sandbox changed, it will be killed and re-created.
+storage       35m         Normal    SandboxChanged            pod/rustfs-66b756b865-mn8kd            Pod sandbox changed, it will be killed and re-created.
+kube-system   35m         Normal    SandboxChanged            pod/storage-provisioner                Pod sandbox changed, it will be killed and re-created.
+kube-system   35m         Normal    SandboxChanged            pod/kube-proxy-ql7cl                   Pod sandbox changed, it will be killed and re-created.
+kube-system   35m         Normal    Pulled                    pod/kube-proxy-ql7cl                   Container image "registry.k8s.io/kube-proxy:v1.37.0" already present on machine and can be accessed by the pod
+kube-system   35m         Normal    Created                   pod/kube-proxy-ql7cl                   Container created
+storage       35m         Normal    Pulled                    pod/rustfs-66b756b865-mn8kd            Container image "busybox:1.36" already present on machine and can be accessed by the pod
+kube-system   35m         Normal    Started                   pod/kube-proxy-ql7cl                   Container started
+kube-system   35m         Normal    Pulled                    pod/coredns-559f6c778d-qqs7j           Container image "registry.k8s.io/coredns/coredns:v1.14.6" already present on machine and can be accessed by the pod
+kube-system   35m         Normal    Pulled                    pod/kindnet-p9dq2                      Container image "docker.io/kindest/kindnetd:v20260820-69b56db7" already present on machine and can be accessed by the pod
+storage       35m         Normal    Created                   pod/rustfs-66b756b865-mn8kd            Container created
+kube-system   35m         Normal    Started                   pod/coredns-559f6c778d-qqs7j           Container started
+kube-system   35m         Normal    Created                   pod/coredns-559f6c778d-qqs7j           Container created
+kube-system   35m         Normal    Created                   pod/kindnet-p9dq2                      Container created
+storage       35m         Normal    Started                   pod/rustfs-66b756b865-mn8kd            Container started
+kube-system   35m         Normal    Started                   pod/kindnet-p9dq2                      Container started
+storage       35m         Normal    Pulled                    pod/rustfs-66b756b865-mn8kd            Container image "rustfs/rustfs:1.0.7" already present on machine and can be accessed by the pod
+storage       35m         Normal    Created                   pod/rustfs-66b756b865-mn8kd            Container created
+storage       35m         Normal    Started                   pod/rustfs-66b756b865-mn8kd            Container started
+default       35m         Normal    RegisteredNode            node/minikube                          Node minikube event: Registered Node minikube in Controller
+kube-system   35m         Warning   BackOff                   pod/storage-provisioner                Back-off restarting failed container storage-provisioner in pod storage-provisioner_kube-system(9909edb8-0bd5-411e-aea5-f211e72b7bed)
+kube-system   35m         Normal    Killing                   pod/metrics-server-768f9f6999-wgdx4    Container metrics-server failed liveness probe, will be restarted
+kube-system   35m         Warning   Unhealthy                 pod/metrics-server-768f9f6999-wgdx4    Liveness probe failed: Get "https://10.244.0.3:4443/livez": context deadline exceeded
+kube-system   35m         Warning   Unhealthy                 pod/metrics-server-768f9f6999-wgdx4    Readiness probe failed: Get "https://10.244.0.3:4443/readyz": net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)
+kube-system   35m         Warning   Unhealthy                 pod/coredns-559f6c778d-qqs7j           Readiness probe failed: HTTP probe failed with statuscode: 503
+kube-system   35m         Warning   Unhealthy                 pod/metrics-server-768f9f6999-wgdx4    Readiness probe failed: Get "https://10.244.0.3:4443/readyz": dial tcp 10.244.0.3:4443: connect: connection refused
+kube-system   35m         Normal    Pulled                    pod/metrics-server-768f9f6999-wgdx4    Container image "registry.k8s.io/metrics-server/metrics-server:v0.9.0@sha256:d9862115e7c7881280d3d75ca26bda8ffc0fc213315979575bf23ce9826205c0" already present on machine and can be accessed by the pod
+kube-system   35m         Normal    Started                   pod/metrics-server-768f9f6999-wgdx4    Container started
+kube-system   35m         Normal    Created                   pod/metrics-server-768f9f6999-wgdx4    Container created
+kube-system   35m         Normal    Started                   pod/storage-provisioner                Container started
+kube-system   35m         Normal    Created                   pod/storage-provisioner                Container created
+kube-system   35m         Normal    Pulled                    pod/storage-provisioner                Container image "gcr.io/k8s-minikube/storage-provisioner:v5" already present on machine and can be accessed by the pod
+kube-system   35m         Normal    LeaderElection            endpoints/k8s.io-minikube-hostpath     minikube_2dd0d532-2eb4-423b-8eb1-096b28e68b36 became leader
+kube-system   34m         Warning   Unhealthy                 pod/metrics-server-768f9f6999-wgdx4    Readiness probe failed: HTTP probe failed with statuscode: 500
+lab5          25m         Normal    Pulled                    pod/check-s3                           Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5          25m         Normal    Created                   pod/check-s3                           Container created
+lab5          25m         Normal    Started                   pod/check-s3                           Container started
+lab5          25m         Normal    Scheduled                 pod/check-s3                           Successfully assigned lab5/check-s3 to minikube
+lab5          22m         Normal    SuccessfulCreate          job/mr-oom                             Created pod: mr-oom-wzjt6
+lab5          22m         Normal    Scheduled                 pod/mr-oom-wzjt6                       Successfully assigned lab5/mr-oom-wzjt6 to minikube
+lab5          22m         Normal    Pulled                    pod/mr-oom-wzjt6                       Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5          22m         Normal    Created                   pod/mr-oom-wzjt6                       Container created
+lab5          22m         Normal    Started                   pod/mr-oom-wzjt6                       Container started
+lab5          22m         Warning   BackoffLimitExceeded      job/mr-oom                             Job has reached the specified backoff limit
+lab5          21m         Normal    Pulled                    pod/mr-measure-xrxt2                   Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5          21m         Normal    SuccessfulCreate          job/mr-measure                         Created pod: mr-measure-xrxt2
+lab5          21m         Normal    Scheduled                 pod/mr-measure-xrxt2                   Successfully assigned lab5/mr-measure-xrxt2 to minikube
+lab5          21m         Normal    Created                   pod/mr-measure-xrxt2                   Container created
+lab5          21m         Normal    Started                   pod/mr-measure-xrxt2                   Container started
+lab5          21m         Normal    Completed                 job/mr-measure                         Job completed
+lab5          18m         Normal    SuccessfulCreate          job/mr-map                             Created pod: mr-map-2-d5z8h
+lab5          18m         Normal    Scheduled                 pod/mr-map-1-5qvbx                     Successfully assigned lab5/mr-map-1-5qvbx to minikube
+lab5          18m         Normal    Scheduled                 pod/mr-map-0-vdjdj                     Successfully assigned lab5/mr-map-0-vdjdj to minikube
+lab5          18m         Normal    Scheduled                 pod/mr-map-2-d5z8h                     Successfully assigned lab5/mr-map-2-d5z8h to minikube
+lab5          18m         Normal    SuccessfulCreate          job/mr-map                             Created pod: mr-map-0-vdjdj
+lab5          18m         Normal    SuccessfulCreate          job/mr-map                             Created pod: mr-map-1-5qvbx
+lab5          18m         Normal    Pulled                    pod/mr-map-2-d5z8h                     Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5          18m         Normal    Pulled                    pod/mr-map-0-vdjdj                     Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5          18m         Normal    Started                   pod/mr-map-2-d5z8h                     Container started
+lab5          18m         Normal    Created                   pod/mr-map-2-d5z8h                     Container created
+lab5          18m         Normal    Created                   pod/mr-map-1-5qvbx                     Container created
+lab5          18m         Normal    Pulled                    pod/mr-map-1-5qvbx                     Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5          18m         Normal    Created                   pod/mr-map-0-vdjdj                     Container created
+lab5          18m         Normal    Started                   pod/mr-map-1-5qvbx                     Container started
+lab5          18m         Normal    Started                   pod/mr-map-0-vdjdj                     Container started
+lab5          18m         Normal    Scheduled                 pod/mr-map-4-d9nwh                     Successfully assigned lab5/mr-map-4-d9nwh to minikube
+lab5          18m         Normal    Scheduled                 pod/mr-map-3-h58sl                     Successfully assigned lab5/mr-map-3-h58sl to minikube
+lab5          18m         Normal    SuccessfulCreate          job/mr-map                             Created pod: mr-map-3-h58sl
+lab5          18m         Normal    Scheduled                 pod/mr-map-5-gqfvj                     Successfully assigned lab5/mr-map-5-gqfvj to minikube
+lab5          18m         Normal    SuccessfulCreate          job/mr-map                             Created pod: mr-map-5-gqfvj
+lab5          18m         Normal    SuccessfulCreate          job/mr-map                             Created pod: mr-map-4-d9nwh
+lab5          18m         Normal    Started                   pod/mr-map-4-d9nwh                     Container started
+lab5          18m         Normal    Started                   pod/mr-map-5-gqfvj                     Container started
+lab5          18m         Normal    Created                   pod/mr-map-5-gqfvj                     Container created
+lab5          18m         Normal    Pulled                    pod/mr-map-5-gqfvj                     Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5          18m         Normal    Pulled                    pod/mr-map-3-h58sl                     Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5          18m         Normal    Created                   pod/mr-map-3-h58sl                     Container created
+lab5          18m         Normal    Started                   pod/mr-map-3-h58sl                     Container started
+lab5          18m         Normal    Created                   pod/mr-map-4-d9nwh                     Container created
+lab5          18m         Normal    Pulled                    pod/mr-map-4-d9nwh                     Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5          18m         Normal    SuccessfulCreate          job/mr-map                             Created pod: mr-map-7-v75jj
+lab5          18m         Normal    Scheduled                 pod/mr-map-6-pc98p                     Successfully assigned lab5/mr-map-6-pc98p to minikube
+lab5          18m         Normal    SuccessfulCreate          job/mr-map                             Created pod: mr-map-8-8f7vm
+lab5          18m         Normal    Scheduled                 pod/mr-map-7-v75jj                     Successfully assigned lab5/mr-map-7-v75jj to minikube
+lab5          18m         Normal    SuccessfulCreate          job/mr-map                             Created pod: mr-map-6-pc98p
+lab5          18m         Normal    Scheduled                 pod/mr-map-8-8f7vm                     Successfully assigned lab5/mr-map-8-8f7vm to minikube
+lab5          18m         Normal    Pulled                    pod/mr-map-7-v75jj                     Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5          18m         Normal    Pulled                    pod/mr-map-6-pc98p                     Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5          18m         Normal    Started                   pod/mr-map-6-pc98p                     Container started
+lab5          18m         Normal    Created                   pod/mr-map-7-v75jj                     Container created
+lab5          18m         Normal    Pulled                    pod/mr-map-8-8f7vm                     Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5          18m         Normal    Created                   pod/mr-map-6-pc98p                     Container created
+lab5          18m         Normal    Started                   pod/mr-map-7-v75jj                     Container started
+lab5          18m         Normal    Created                   pod/mr-map-8-8f7vm                     Container created
+lab5          18m         Normal    Started                   pod/mr-map-8-8f7vm                     Container started
+lab5          18m         Normal    Scheduled                 pod/mr-map-9-jjbkc                     Successfully assigned lab5/mr-map-9-jjbkc to minikube
+lab5          18m         Normal    Created                   pod/mr-map-9-jjbkc                     Container created
+lab5          18m         Normal    Scheduled                 pod/mr-map-11-x7hjd                    Successfully assigned lab5/mr-map-11-x7hjd to minikube
+lab5          18m         Normal    Scheduled                 pod/mr-map-10-sngwk                    Successfully assigned lab5/mr-map-10-sngwk to minikube
+lab5          18m         Normal    Pulled                    pod/mr-map-9-jjbkc                     Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5          18m         Normal    Started                   pod/mr-map-9-jjbkc                     Container started
+lab5          18m         Normal    Started                   pod/mr-map-10-sngwk                    Container started
+lab5          18m         Normal    Created                   pod/mr-map-10-sngwk                    Container created
+lab5          18m         Normal    Pulled                    pod/mr-map-11-x7hjd                    Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5          18m         Normal    Pulled                    pod/mr-map-10-sngwk                    Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5          18m         Normal    Started                   pod/mr-map-11-x7hjd                    Container started
+lab5          18m         Normal    Created                   pod/mr-map-11-x7hjd                    Container created
+lab5          18m         Normal    Created                   pod/mr-map-12-zdd45                    Container created
+lab5          18m         Normal    SuccessfulCreate          job/mr-map                             (combined from similar events): Created pod: mr-map-12-zdd45
+lab5          18m         Normal    Scheduled                 pod/mr-map-12-zdd45                    Successfully assigned lab5/mr-map-12-zdd45 to minikube
+lab5          18m         Normal    Pulled                    pod/mr-map-12-zdd45                    Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5          18m         Normal    Started                   pod/mr-map-12-zdd45                    Container started
+lab5          18m         Normal    Scheduled                 pod/mr-reduce-9bws2                    Successfully assigned lab5/mr-reduce-9bws2 to minikube
+lab5          18m         Normal    Pulled                    pod/mr-reduce-9bws2                    Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5          18m         Normal    Created                   pod/mr-reduce-9bws2                    Container created
+lab5          18m         Normal    Completed                 job/mr-map                             Job completed
+lab5          18m         Normal    Started                   pod/mr-reduce-9bws2                    Container started
+lab5          18m         Normal    SuccessfulCreate          job/mr-reduce                          Created pod: mr-reduce-9bws2
+lab5          18m         Normal    Completed                 job/mr-reduce                          Job completed
+lab5          15m         Normal    SuccessfulCreate          job/mr-bigcpu                          Created pod: mr-bigcpu-2v95g
+lab5          15m         Warning   FailedScheduling          pod/mr-bigcpu-2v95g                    0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+lab5          10m         Normal    Scheduled                 pod/filler-7fb87c5487-bh4x2            Successfully assigned lab5/filler-7fb87c5487-bh4x2 to minikube
+lab5          10m         Normal    Pulling                   pod/filler-7fb87c5487-bh4x2            Pulling image "registry.k8s.io/pause:3.9"
+lab5          10m         Normal    Scheduled                 pod/filler-7fb87c5487-l5qcs            Successfully assigned lab5/filler-7fb87c5487-l5qcs to minikube
+lab5          10m         Normal    Pulling                   pod/filler-7fb87c5487-l5qcs            Pulling image "registry.k8s.io/pause:3.9"
+lab5          10m         Normal    ScalingReplicaSet         deployment/filler                      Scaled up replica set filler-7fb87c5487 from 0 to 2
+lab5          10m         Normal    SuccessfulCreate          replicaset/filler-7fb87c5487           Created pod: filler-7fb87c5487-bh4x2
+lab5          10m         Normal    SuccessfulCreate          replicaset/filler-7fb87c5487           Created pod: filler-7fb87c5487-l5qcs
+lab5          10m         Normal    Started                   pod/filler-7fb87c5487-l5qcs            Container started
+lab5          10m         Normal    Pulled                    pod/filler-7fb87c5487-l5qcs            Successfully pulled image "registry.k8s.io/pause:3.9" in 1.875s (1.875s including waiting). Image size: 321520 bytes.
+lab5          10m         Normal    Created                   pod/filler-7fb87c5487-l5qcs            Container created
+lab5          10m         Normal    Created                   pod/filler-7fb87c5487-bh4x2            Container created
+lab5          10m         Normal    Pulled                    pod/filler-7fb87c5487-bh4x2            Successfully pulled image "registry.k8s.io/pause:3.9" in 310ms (2.179s including waiting). Image size: 321520 bytes.
+lab5          10m         Normal    Started                   pod/filler-7fb87c5487-bh4x2            Container started
+lab5          10m         Normal    Killing                   pod/filler-7fb87c5487-bh4x2            Stopping container pause
+lab5          10m         Normal    Killing                   pod/filler-7fb87c5487-l5qcs            Stopping container pause
+lab5          9m57s       Normal    ScalingReplicaSet         deployment/filler                      Scaled up replica set filler-7fb87c5487 from 0 to 2
+lab5          9m57s       Warning   FailedScheduling          pod/mr-high-hb772                      0/1 nodes are available: 1 Insufficient cpu. preemption: found a potential placement for pod on node minikube, preempting 1 victims
+lab5          9m57s       Normal    SuccessfulCreate          job/mr-high                            Created pod: mr-high-hb772
+lab5          9m57s       Normal    SuccessfulCreate          replicaset/filler-7fb87c5487           Created pod: filler-7fb87c5487-vwmvc
+lab5          9m57s       Normal    SuccessfulCreate          replicaset/filler-7fb87c5487           Created pod: filler-7fb87c5487-fh6wc
+lab5          9m57s       Normal    Scheduled                 pod/filler-7fb87c5487-vwmvc            Successfully assigned lab5/filler-7fb87c5487-vwmvc to minikube
+storage       9m57s       Normal    Preempted                 pod/rustfs-66b756b865-mn8kd            Preempted by pod f7a3b643-2fdb-48da-80e3-b6478a3f5ad3 on node minikube
+storage       9m57s       Normal    Killing                   pod/rustfs-66b756b865-mn8kd            Stopping container rustfs
+storage       9m57s       Normal    SuccessfulCreate          replicaset/rustfs-66b756b865           Created pod: rustfs-66b756b865-2klwb
+lab5          9m57s       Normal    Scheduled                 pod/filler-7fb87c5487-fh6wc            Successfully assigned lab5/filler-7fb87c5487-fh6wc to minikube
+lab5          9m56s       Normal    Created                   pod/filler-7fb87c5487-vwmvc            Container created
+lab5          9m56s       Normal    Pulled                    pod/filler-7fb87c5487-fh6wc            Container image "registry.k8s.io/pause:3.9" already present on machine and can be accessed by the pod
+lab5          9m56s       Normal    Scheduled                 pod/mr-high-hb772                      Successfully assigned lab5/mr-high-hb772 to minikube
+lab5          9m56s       Normal    Started                   pod/filler-7fb87c5487-vwmvc            Container started
+lab5          9m56s       Normal    Pulled                    pod/filler-7fb87c5487-vwmvc            Container image "registry.k8s.io/pause:3.9" already present on machine and can be accessed by the pod
+storage       9m56s       Warning   FailedScheduling          pod/rustfs-66b756b865-2klwb            0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+lab5          9m56s       Normal    Started                   pod/filler-7fb87c5487-fh6wc            Container started
+lab5          9m56s       Normal    Created                   pod/filler-7fb87c5487-fh6wc            Container created
+lab5          9m55s       Normal    Started                   pod/mr-high-hb772                      Container started
+lab5          9m55s       Normal    Created                   pod/mr-high-hb772                      Container created
+lab5          9m55s       Normal    Pulled                    pod/mr-high-hb772                      Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+storage       9m52s       Normal    Scheduled                 pod/rustfs-66b756b865-2klwb            Successfully assigned storage/rustfs-66b756b865-2klwb to minikube
+storage       9m51s       Normal    Started                   pod/rustfs-66b756b865-2klwb            Container started
+lab5          9m51s       Warning   BackoffLimitExceeded      job/mr-high                            Job has reached the specified backoff limit
+storage       9m51s       Normal    Pulled                    pod/rustfs-66b756b865-2klwb            Container image "busybox:1.36" already present on machine and can be accessed by the pod
+storage       9m51s       Normal    Created                   pod/rustfs-66b756b865-2klwb            Container created
+storage       9m51s       Normal    Pulled                    pod/rustfs-66b756b865-2klwb            Container image "rustfs/rustfs:1.0.7" already present on machine and can be accessed by the pod
+storage       9m51s       Normal    Created                   pod/rustfs-66b756b865-2klwb            Container created
+storage       9m51s       Normal    Started                   pod/rustfs-66b756b865-2klwb            Container started
+lab5          8m4s        Normal    Killing                   pod/filler-7fb87c5487-vwmvc            Stopping container pause
+lab5          8m4s        Normal    Killing                   pod/filler-7fb87c5487-fh6wc            Stopping container pause
+lab5-quota    6m53s       Normal    Pulled                    pod/quota-parallel-5v6gz               Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5-quota    6m53s       Normal    SuccessfulCreate          job/quota-parallel                     Created pod: quota-parallel-5v6gz
+lab5-quota    6m53s       Warning   FailedCreate              job/quota-toobig                       Error creating: pods "quota-toobig-b45kk" is forbidden: exceeded quota: lab5-budget, requested: limits.memory=4Gi,requests.memory=4Gi, used: limits.memory=0,requests.memory=0, limited: limits.memory=2Gi,requests.memory=1Gi
+lab5-quota    6m53s       Warning   FailedCreate              job/quota-parallel                     Error creating: pods "quota-parallel-8pscb" is forbidden: exceeded quota: lab5-budget, requested: requests.cpu=400m, used: requests.cpu=800m, limited: requests.cpu=1
+lab5-quota    6m53s       Normal    SuccessfulCreate          job/quota-parallel                     Created pod: quota-parallel-9vzwp
+lab5-quota    6m53s       Normal    Pulled                    pod/quota-parallel-9vzwp               Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5-quota    6m53s       Normal    Scheduled                 pod/quota-parallel-9vzwp               Successfully assigned lab5-quota/quota-parallel-9vzwp to minikube
+lab5-quota    6m53s       Normal    Scheduled                 pod/quota-parallel-5v6gz               Successfully assigned lab5-quota/quota-parallel-5v6gz to minikube
+lab5-quota    6m53s       Normal    Created                   pod/quota-parallel-5v6gz               Container created
+lab5-quota    6m52s       Normal    Started                   pod/quota-parallel-9vzwp               Container started
+lab5-quota    6m52s       Normal    Started                   pod/quota-parallel-5v6gz               Container started
+lab5-quota    6m52s       Warning   FailedCreate              job/quota-parallel                     Error creating: pods "quota-parallel-znnw6" is forbidden: exceeded quota: lab5-budget, requested: requests.cpu=400m, used: requests.cpu=800m, limited: requests.cpu=1
+lab5-quota    6m52s       Normal    Created                   pod/quota-parallel-9vzwp               Container created
+lab5-quota    6m52s       Warning   FailedCreate              job/quota-toobig                       Error creating: pods "quota-toobig-7g9ln" is forbidden: exceeded quota: lab5-budget, requested: limits.memory=4Gi,requests.cpu=500m,requests.memory=4Gi, used: limits.memory=1Gi,requests.cpu=800m,requests.memory=512Mi, limited: limits.memory=2Gi,requests.cpu=1,requests.memory=1Gi
+lab5-quota    6m51s       Warning   FailedCreate              job/quota-parallel                     Error creating: pods "quota-parallel-q5vzz" is forbidden: exceeded quota: lab5-budget, requested: requests.cpu=400m, used: requests.cpu=800m, limited: requests.cpu=1
+lab5-quota    6m50s       Warning   FailedCreate              job/quota-toobig                       Error creating: pods "quota-toobig-r2qpz" is forbidden: exceeded quota: lab5-budget, requested: limits.memory=4Gi,requests.cpu=500m,requests.memory=4Gi, used: limits.memory=1Gi,requests.cpu=800m,requests.memory=512Mi, limited: limits.memory=2Gi,requests.cpu=1,requests.memory=1Gi
+lab5-quota    6m47s       Warning   FailedCreate              job/quota-parallel                     Error creating: pods "quota-parallel-2wg8p" is forbidden: exceeded quota: lab5-budget, requested: requests.cpu=400m, used: requests.cpu=800m, limited: requests.cpu=1
+lab5-quota    6m46s       Warning   FailedCreate              job/quota-toobig                       Error creating: pods "quota-toobig-725d7" is forbidden: exceeded quota: lab5-budget, requested: limits.memory=4Gi,requests.cpu=500m,requests.memory=4Gi, used: limits.memory=1Gi,requests.cpu=800m,requests.memory=512Mi, limited: limits.memory=2Gi,requests.cpu=1,requests.memory=1Gi
+lab5-quota    6m39s       Warning   FailedCreate              job/quota-parallel                     Error creating: pods "quota-parallel-s4642" is forbidden: exceeded quota: lab5-budget, requested: requests.cpu=400m, used: requests.cpu=800m, limited: requests.cpu=1
+lab5-quota    6m38s       Warning   FailedCreate              job/quota-toobig                       Error creating: pods "quota-toobig-ns989" is forbidden: exceeded quota: lab5-budget, requested: limits.memory=4Gi,requests.cpu=500m,requests.memory=4Gi, used: limits.memory=1Gi,requests.cpu=800m,requests.memory=512Mi, limited: limits.memory=2Gi,requests.cpu=1,requests.memory=1Gi
+lab5-quota    6m23s       Warning   FailedCreate              job/quota-parallel                     Error creating: pods "quota-parallel-7f4zr" is forbidden: exceeded quota: lab5-budget, requested: requests.cpu=400m, used: requests.cpu=800m, limited: requests.cpu=1
+lab5-quota    6m22s       Warning   FailedCreate              job/quota-toobig                       Error creating: pods "quota-toobig-dhkr5" is forbidden: exceeded quota: lab5-budget, requested: limits.memory=4Gi,requests.cpu=500m,requests.memory=4Gi, used: limits.memory=1Gi,requests.cpu=800m,requests.memory=512Mi, limited: limits.memory=2Gi,requests.cpu=1,requests.memory=1Gi
+lab5-quota    5m51s       Warning   FailedCreate              job/quota-parallel                     Error creating: pods "quota-parallel-dn45r" is forbidden: exceeded quota: lab5-budget, requested: requests.cpu=400m, used: requests.cpu=800m, limited: requests.cpu=1
+lab5-quota    5m50s       Warning   FailedCreate              job/quota-toobig                       Error creating: pods "quota-toobig-4tbtv" is forbidden: exceeded quota: lab5-budget, requested: limits.memory=4Gi,requests.cpu=500m,requests.memory=4Gi, used: limits.memory=1Gi,requests.cpu=800m,requests.memory=512Mi, limited: limits.memory=2Gi,requests.cpu=1,requests.memory=1Gi
+lab5-quota    5m25s       Warning   FailedCreate              job/quota-parallel                     Error creating: pods "quota-parallel-6f7ld" is forbidden: exceeded quota: lab5-budget, requested: requests.cpu=400m, used: requests.cpu=800m, limited: requests.cpu=1
+lab5-quota    4m50s       Warning   FailedCreate              job/quota-toobig                       Error creating: pods "quota-toobig-s5ngm" is forbidden: exceeded quota: lab5-budget, requested: limits.memory=4Gi,requests.cpu=500m,requests.memory=4Gi, used: limits.memory=1Gi,requests.cpu=800m,requests.memory=512Mi, limited: limits.memory=2Gi,requests.cpu=1,requests.memory=1Gi
+lab5-quota    4m25s       Warning   FailedCreate              job/quota-parallel                     Error creating: pods "quota-parallel-fvg5c" is forbidden: exceeded quota: lab5-budget, requested: requests.cpu=400m, used: requests.cpu=800m, limited: requests.cpu=1
+lab5-quota    3m51s       Warning   FailedCreate              job/quota-parallel                     (combined from similar events): Error creating: pods "quota-parallel-jm796" is forbidden: exceeded quota: lab5-budget, requested: requests.cpu=400m, used: requests.cpu=800m, limited: requests.cpu=1
+lab5-quota    3m50s       Warning   FailedCreate              job/quota-toobig                       Error creating: pods "quota-toobig-2p4ft" is forbidden: exceeded quota: lab5-budget, requested: limits.memory=4Gi,requests.memory=4Gi, used: limits.memory=0,requests.memory=0, limited: limits.memory=2Gi,requests.memory=1Gi
+lab5-quota    3m50s       Normal    Scheduled                 pod/quota-parallel-t8vls               Successfully assigned lab5-quota/quota-parallel-t8vls to minikube
+lab5-quota    3m50s       Normal    SuccessfulCreate          job/quota-parallel                     Created pod: quota-parallel-smbsv
+lab5-quota    3m50s       Normal    Pulled                    pod/quota-parallel-smbsv               Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5-quota    3m50s       Normal    Scheduled                 pod/quota-parallel-smbsv               Successfully assigned lab5-quota/quota-parallel-smbsv to minikube
+lab5-quota    3m50s       Normal    SuccessfulCreate          job/quota-parallel                     Created pod: quota-parallel-t8vls
+lab5-quota    3m49s       Normal    Started                   pod/quota-parallel-t8vls               Container started
+lab5-quota    3m49s       Normal    Pulled                    pod/quota-parallel-t8vls               Container image "dataeng-mr:v1" already present on machine and can be accessed by the pod
+lab5-quota    3m49s       Normal    Created                   pod/quota-parallel-t8vls               Container created
+lab5-quota    3m49s       Normal    Created                   pod/quota-parallel-smbsv               Container created
+lab5-quota    3m49s       Normal    Started                   pod/quota-parallel-smbsv               Container started
+lab5-quota    50s         Warning   FailedCreate              job/quota-toobig                       (combined from similar events): Error creating: pods "quota-toobig-rb9ld" is forbidden: exceeded quota: lab5-budget, requested: limits.memory=4Gi,requests.cpu=500m,requests.memory=4Gi, used: limits.memory=1Gi,requests.cpu=800m,requests.memory=512Mi, limited: limits.memory=2Gi,requests.cpu=1,requests.memory=1Gi
+lab5-quota    47s         Normal    Completed                 job/quota-parallel                     Job completed

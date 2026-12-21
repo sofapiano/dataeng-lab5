@@ -1,0 +1,59 @@
+﻿### kubectl -n lab5 describe job mr-map
+Name:               mr-map
+Namespace:          lab5
+Selector:           batch.kubernetes.io/controller-uid=c8e3167f-d8d0-4196-9859-71729017d4e3
+Labels:             batch.kubernetes.io/controller-uid=c8e3167f-d8d0-4196-9859-71729017d4e3
+                    batch.kubernetes.io/job-name=mr-map
+                    controller-uid=c8e3167f-d8d0-4196-9859-71729017d4e3
+                    job-name=mr-map
+Annotations:        <none>
+Parallelism:        3
+Completions:        13
+Completion Mode:    Indexed
+Suspend:            false
+Backoff Limit:      2
+Start Time:         Mon, 21 Dec 2026 12:18:00 +0300
+Completed At:       Mon, 21 Dec 2026 12:18:33 +0300
+Duration:           33s
+Pods Statuses:      0 Active (0 Ready) / 13 Succeeded / 0 Failed
+Completed Indexes:  0-12
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=c8e3167f-d8d0-4196-9859-71729017d4e3
+           batch.kubernetes.io/job-name=mr-map
+           controller-uid=c8e3167f-d8d0-4196-9859-71729017d4e3
+           job-name=mr-map
+  Containers:
+   mapper:
+    Image:      dataeng-mr:v1
+    Port:       <none>
+    Host Port:  <none>
+    Args:
+      src/mapreduce/k8s_map.py
+    Limits:
+      cpu:     1
+      memory:  256Mi
+    Requests:
+      cpu:     300m
+      memory:  160Mi
+    Environment Variables from:
+      pipeline-config  ConfigMap  Optional: false
+      rustfs-creds     Secret     Optional: false
+    Environment:       <none>
+    Mounts:            <none>
+  Volumes:             <none>
+  Node-Selectors:      <none>
+  Tolerations:         <none>
+Events:
+  Type    Reason            Age                From            Message
+  ----    ------            ----               ----            -------
+  Normal  SuccessfulCreate  18m                job-controller  Created pod: mr-map-0-vdjdj
+  Normal  SuccessfulCreate  18m                job-controller  Created pod: mr-map-1-5qvbx
+  Normal  SuccessfulCreate  18m                job-controller  Created pod: mr-map-2-d5z8h
+  Normal  SuccessfulCreate  18m                job-controller  Created pod: mr-map-3-h58sl
+  Normal  SuccessfulCreate  18m                job-controller  Created pod: mr-map-5-gqfvj
+  Normal  SuccessfulCreate  18m                job-controller  Created pod: mr-map-4-d9nwh
+  Normal  SuccessfulCreate  18m                job-controller  Created pod: mr-map-6-pc98p
+  Normal  SuccessfulCreate  18m                job-controller  Created pod: mr-map-7-v75jj
+  Normal  SuccessfulCreate  18m                job-controller  Created pod: mr-map-8-8f7vm
+  Normal  SuccessfulCreate  18m (x4 over 18m)  job-controller  (combined from similar events): Created pod: mr-map-12-zdd45
+  Normal  Completed         18m                job-controller  Job completed

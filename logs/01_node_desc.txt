@@ -1,0 +1,87 @@
+﻿### kubectl describe node minikube
+Name:               minikube
+Roles:              control-plane
+Labels:             beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=amd64
+                    kubernetes.io/hostname=minikube
+                    kubernetes.io/os=linux
+                    minikube.k8s.io/commit=7a9f6a841470a207de8cf4bafcccee0969d8ba10
+                    minikube.k8s.io/name=minikube
+                    minikube.k8s.io/primary=true
+                    minikube.k8s.io/updated_at=2026_12_18T16_23_51_0700
+                    minikube.k8s.io/version=v1.39.0
+                    node-role.kubernetes.io/control-plane=
+                    node.kubernetes.io/exclude-from-external-load-balancers=
+Annotations:        node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Fri, 18 Dec 2026 16:23:48 +0300
+Taints:             <none>
+Unschedulable:      false
+Lease:
+  HolderIdentity:  minikube
+  AcquireTime:     <unset>
+  RenewTime:       Mon, 21 Dec 2026 12:36:54 +0300
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Mon, 21 Dec 2026 12:32:46 +0300   Fri, 18 Dec 2026 16:23:46 +0300   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Mon, 21 Dec 2026 12:32:46 +0300   Fri, 18 Dec 2026 16:23:46 +0300   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Mon, 21 Dec 2026 12:32:46 +0300   Fri, 18 Dec 2026 16:23:46 +0300   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            True    Mon, 21 Dec 2026 12:32:46 +0300   Sat, 19 Dec 2026 11:58:50 +0300   KubeletReady                 kubelet is posting ready status
+Addresses:
+  InternalIP:  192.168.49.2
+  Hostname:    minikube
+Capacity:
+  cpu:                4
+  ephemeral-storage:  1081101176832
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             3908148Ki
+  pods:               110
+Allocatable:
+  cpu:                4
+  ephemeral-storage:  1081101176832
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             3908148Ki
+  pods:               110
+System Info:
+  Machine ID:                 b7566eefbea02b7ce85821e86a97158b
+  System UUID:                b7566eefbea02b7ce85821e86a97158b
+  Boot ID:                    66f903e7-83cb-42a9-a96d-c5dce91a268a
+  Kernel Version:             6.18.58.1-microsoft-standard-WSL2
+  OS Image:                   Debian GNU/Linux 12 (bookworm)
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://2.3.4
+  Kubelet Version:            v1.37.0
+PodCIDR:                      10.244.0.0/24
+PodCIDRs:                     10.244.0.0/24
+Non-terminated Pods:          (10 in total)
+  Namespace                   Name                                CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                                ------------  ----------  ---------------  -------------  ---
+  kube-system                 coredns-559f6c778d-qqs7j            100m (2%)     0 (0%)      70Mi (1%)        170Mi (4%)     2d20h
+  kube-system                 etcd-minikube                       100m (2%)     0 (0%)      100Mi (2%)       0 (0%)         2d20h
+  kube-system                 kindnet-p9dq2                       100m (2%)     100m (2%)   50Mi (1%)        50Mi (1%)      2d20h
+  kube-system                 kube-apiserver-minikube             250m (6%)     0 (0%)      0 (0%)           0 (0%)         2d20h
+  kube-system                 kube-controller-manager-minikube    200m (5%)     0 (0%)      0 (0%)           0 (0%)         2d20h
+  kube-system                 kube-proxy-ql7cl                    0 (0%)        0 (0%)      0 (0%)           0 (0%)         2d20h
+  kube-system                 kube-scheduler-minikube             100m (2%)     0 (0%)      0 (0%)           0 (0%)         2d20h
+  kube-system                 metrics-server-768f9f6999-wgdx4     100m (2%)     0 (0%)      200Mi (5%)       0 (0%)         2d20h
+  kube-system                 storage-provisioner                 0 (0%)        0 (0%)      0 (0%)           0 (0%)         2d20h
+  storage                     rustfs-66b756b865-2klwb             100m (2%)     1 (25%)     256Mi (6%)       512Mi (13%)    9m56s
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests     Limits
+  --------           --------     ------
+  cpu                1050m (26%)  1100m (27%)
+  memory             676Mi (17%)  732Mi (19%)
+  ephemeral-storage  0 (0%)       0 (0%)
+  hugepages-1Gi      0 (0%)       0 (0%)
+  hugepages-2Mi      0 (0%)       0 (0%)
+Events:
+  Type     Reason          Age   From             Message
+  ----     ------          ----  ----             -------
+  Warning  Rebooted        35m   kubelet          Node minikube has been rebooted, boot id: 66f903e7-83cb-42a9-a96d-c5dce91a268a
+  Normal   RegisteredNode  35m   node-controller  Node minikube event: Registered Node minikube in Controller

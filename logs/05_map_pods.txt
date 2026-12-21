@@ -1,0 +1,15 @@
+﻿### kubectl -n lab5 get pods -l job-name=mr-map -o wide
+NAME              READY   STATUS      RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+mr-map-0-vdjdj    0/1     Completed   0          18m   10.244.0.8    minikube   <none>           <none>
+mr-map-1-5qvbx    0/1     Completed   0          18m   10.244.0.9    minikube   <none>           <none>
+mr-map-10-sngwk   0/1     Completed   0          18m   10.244.0.18   minikube   <none>           <none>
+mr-map-11-x7hjd   0/1     Completed   0          18m   10.244.0.19   minikube   <none>           <none>
+mr-map-12-zdd45   0/1     Completed   0          18m   10.244.0.20   minikube   <none>           <none>
+mr-map-2-d5z8h    0/1     Completed   0          18m   10.244.0.10   minikube   <none>           <none>
+mr-map-3-h58sl    0/1     Completed   0          18m   10.244.0.11   minikube   <none>           <none>
+mr-map-4-d9nwh    0/1     Completed   0          18m   10.244.0.13   minikube   <none>           <none>
+mr-map-5-gqfvj    0/1     Completed   0          18m   10.244.0.12   minikube   <none>           <none>
+mr-map-6-pc98p    0/1     Completed   0          18m   10.244.0.14   minikube   <none>           <none>
+mr-map-7-v75jj    0/1     Completed   0          18m   10.244.0.15   minikube   <none>           <none>
+mr-map-8-8f7vm    0/1     Completed   0          18m   10.244.0.16   minikube   <none>           <none>
+mr-map-9-jjbkc    0/1     Completed   0          18m   10.244.0.17   minikube   <none>           <none>

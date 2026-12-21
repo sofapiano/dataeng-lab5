@@ -1,0 +1,33 @@
+﻿### kubectl get pods -A -o wide
+NAMESPACE     NAME                               READY   STATUS      RESTARTS      AGE     IP             NODE       NOMINATED NODE   READINESS GATES
+kube-system   coredns-559f6c778d-qqs7j           1/1     Running     1 (36m ago)   2d20h   10.244.0.2     minikube   <none>           <none>
+kube-system   etcd-minikube                      1/1     Running     1 (36m ago)   2d20h   192.168.49.2   minikube   <none>           <none>
+kube-system   kindnet-p9dq2                      1/1     Running     1 (36m ago)   2d20h   192.168.49.2   minikube   <none>           <none>
+kube-system   kube-apiserver-minikube            1/1     Running     1 (36m ago)   2d20h   192.168.49.2   minikube   <none>           <none>
+kube-system   kube-controller-manager-minikube   1/1     Running     1 (36m ago)   2d20h   192.168.49.2   minikube   <none>           <none>
+kube-system   kube-proxy-ql7cl                   1/1     Running     1 (36m ago)   2d20h   192.168.49.2   minikube   <none>           <none>
+kube-system   kube-scheduler-minikube            1/1     Running     1 (36m ago)   2d20h   192.168.49.2   minikube   <none>           <none>
+kube-system   metrics-server-768f9f6999-wgdx4    1/1     Running     4 (35m ago)   2d20h   10.244.0.3     minikube   <none>           <none>
+kube-system   storage-provisioner                1/1     Running     3 (35m ago)   2d20h   192.168.49.2   minikube   <none>           <none>
+lab5-quota    quota-parallel-5v6gz               0/1     Completed   0             6m53s   10.244.0.28    minikube   <none>           <none>
+lab5-quota    quota-parallel-9vzwp               0/1     Completed   0             6m53s   10.244.0.29    minikube   <none>           <none>
+lab5-quota    quota-parallel-smbsv               0/1     Completed   0             3m50s   10.244.0.30    minikube   <none>           <none>
+lab5-quota    quota-parallel-t8vls               0/1     Completed   0             3m50s   10.244.0.31    minikube   <none>           <none>
+lab5          check-s3                           0/1     Completed   0             25m     10.244.0.5     minikube   <none>           <none>
+lab5          mr-map-0-vdjdj                     0/1     Completed   0             18m     10.244.0.8     minikube   <none>           <none>
+lab5          mr-map-1-5qvbx                     0/1     Completed   0             18m     10.244.0.9     minikube   <none>           <none>
+lab5          mr-map-10-sngwk                    0/1     Completed   0             18m     10.244.0.18    minikube   <none>           <none>
+lab5          mr-map-11-x7hjd                    0/1     Completed   0             18m     10.244.0.19    minikube   <none>           <none>
+lab5          mr-map-12-zdd45                    0/1     Completed   0             18m     10.244.0.20    minikube   <none>           <none>
+lab5          mr-map-2-d5z8h                     0/1     Completed   0             18m     10.244.0.10    minikube   <none>           <none>
+lab5          mr-map-3-h58sl                     0/1     Completed   0             18m     10.244.0.11    minikube   <none>           <none>
+lab5          mr-map-4-d9nwh                     0/1     Completed   0             18m     10.244.0.13    minikube   <none>           <none>
+lab5          mr-map-5-gqfvj                     0/1     Completed   0             18m     10.244.0.12    minikube   <none>           <none>
+lab5          mr-map-6-pc98p                     0/1     Completed   0             18m     10.244.0.14    minikube   <none>           <none>
+lab5          mr-map-7-v75jj                     0/1     Completed   0             18m     10.244.0.15    minikube   <none>           <none>
+lab5          mr-map-8-8f7vm                     0/1     Completed   0             18m     10.244.0.16    minikube   <none>           <none>
+lab5          mr-map-9-jjbkc                     0/1     Completed   0             18m     10.244.0.17    minikube   <none>           <none>
+lab5          mr-measure-xrxt2                   0/1     Completed   0             21m     10.244.0.7     minikube   <none>           <none>
+lab5          mr-oom-wzjt6                       0/1     OOMKilled   0             22m     10.244.0.6     minikube   <none>           <none>
+lab5          mr-reduce-9bws2                    0/1     Completed   0             18m     10.244.0.21    minikube   <none>           <none>
+storage       rustfs-66b756b865-2klwb            1/1     Running     0             9m57s   10.244.0.27    minikube   <none>           <none>
